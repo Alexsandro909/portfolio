@@ -9,6 +9,10 @@ import { DecodeText } from "@/components/motion/DecodeText";
 import { posterTransition } from "@/components/work/ProjectCard";
 import { LiveDemo } from "@/components/demos/LiveDemo";
 import { demoLabel, isLive } from "@/lib/demo-labels";
+import { PipelineDemo } from "@/components/demos/PipelineDemo";
+import { DetectionsDemo } from "@/components/demos/DetectionsDemo";
+import { FlowDemo } from "@/components/demos/FlowDemo";
+import { FLOWS } from "@/lib/flows";
 
 export const dynamicParams = false;
 
@@ -78,6 +82,18 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
             {isLive(p.demo.kind) ? (
               <div>
                 <LiveDemo kind={p.demo.kind} slug={p.slug} title={p.title} label={p.demo.note ?? demoLabel[p.demo.kind]} />
+              </div>
+            ) : p.demo.kind === "pipeline" ? (
+              <div>
+                <PipelineDemo />
+              </div>
+            ) : p.demo.kind === "detections" ? (
+              <div>
+                <DetectionsDemo />
+              </div>
+            ) : p.demo.kind === "flow" && FLOWS[p.slug] ? (
+              <div>
+                <FlowDemo flow={FLOWS[p.slug]} />
               </div>
             ) : (
               <div className="relative aspect-[16/10] overflow-hidden rounded-sm border border-line bg-surface">

@@ -8,10 +8,10 @@ import { demoLabel, isLive } from "@/lib/demo-labels";
 
 export const metadata: Metadata = {
   title: "Play",
-  description: "Try Alexsandro's models live in your browser — pose, hands, sign language and text. Nothing is uploaded.",
+  description: "Try Alexsandro's models live in your browser — pose, hands, two sign language models and text. Nothing is uploaded.",
 };
 
-const ORDER = ["permafit", "math-gesture", "handlingo", "ai-news-detector"];
+const ORDER = ["permafit", "math-gesture", "handlingo", "sign-language-translator", "ai-news-detector"];
 
 export default function PlayPage() {
   const demos = projects
@@ -22,8 +22,8 @@ export default function PlayPage() {
       <p className="type-label">Play</p>
       <DecodeText as="h1" className="type-h1 mt-4 max-w-3xl" text="Try my models. No install." />
       <p className="mt-4 max-w-xl text-muted">
-        Four real models from my projects, running in your browser: a pose rep counter, finger-count math, a sign
-        recogniser and an AI-text detector.
+        Five real models from my projects, running in your browser: a pose rep counter, finger-count math, two sign
+        language models and an AI-text detector.
       </p>
       <div className="mt-10">
         <CameraBanner />

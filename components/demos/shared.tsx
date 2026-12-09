@@ -19,7 +19,7 @@ export function useCameraDemo(needs: VisionNeeds, onFrame: (f: VisionFrame) => v
   useVisionFrames(
     needs,
     (f) => {
-      const ok = (!needs.hands || f.ready.hands) && (!needs.pose || f.ready.pose);
+      const ok = (!needs.hands || f.ready.hands) && (!needs.pose || f.ready.pose) && (!needs.face || f.ready.face);
       if (ok !== modelReady) setModelReady(ok);
       if (ok) onFrame(f);
     },

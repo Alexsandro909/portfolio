@@ -49,11 +49,11 @@ export function useVisionFrames(
   useEffect(() => {
     cb.current = onFrame;
   });
-  const { hands, pose } = needs;
+  const { hands, pose, face } = needs;
   useEffect(() => {
     if (!active) return;
-    return subscribe({ needs: { hands, pose }, feed, passive, cb: (f) => cb.current(f) });
-  }, [active, hands, pose, feed, passive, subscribe]);
+    return subscribe({ needs: { hands, pose, face }, feed, passive, cb: (f) => cb.current(f) });
+  }, [active, hands, pose, face, feed, passive, subscribe]);
 }
 
 const RELEASE_GRACE_MS = 1500;
@@ -89,6 +89,7 @@ export function VisionProvider({ children }: { children: ReactNode }) {
     for (const s of subs.current) {
       if (s.needs.hands) n.hands = true;
       if (s.needs.pose) n.pose = true;
+      if (s.needs.face) n.face = true;
     }
     return n;
   };
@@ -183,7 +184,7 @@ export function VisionProvider({ children }: { children: ReactNode }) {
       const rt = ready.current;
       if (!rt || v.readyState < 2 || v.currentTime === lastVideoTime || now - lastRun < MIN_FRAME_MS) return;
       const needs = unionNeeds();
-      const key = `${!!needs.hands}${!!needs.pose}`;
+      const key = `${!!needs.hands}${!!needs.pose}${!!needs.face}`;
       if (key !== needsKey.current) {
         needsKey.current = key;
         void rt.prepare(needs);

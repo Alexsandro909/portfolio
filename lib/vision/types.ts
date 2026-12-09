@@ -1,7 +1,7 @@
 /** A landmark in normalised image coordinates (0..1, unmirrored camera frame). `v` = visibility. */
 export type Landmark2D = { x: number; y: number; z: number; v: number };
 
-export type VisionNeeds = { hands?: boolean; pose?: boolean };
+export type VisionNeeds = { hands?: boolean; pose?: boolean; face?: boolean };
 
 export type VisionFrame = {
   /** performance.now() of the frame. */
@@ -12,8 +12,10 @@ export type VisionFrame = {
   hands: Landmark2D[][];
   /** 33 BlazePose landmarks, or null. */
   pose: Landmark2D[] | null;
+  /** 478 face-mesh landmarks, or null. */
+  face: Landmark2D[] | null;
   /** Which requested models have finished loading. */
-  ready: { hands: boolean; pose: boolean };
+  ready: { hands: boolean; pose: boolean; face: boolean };
 };
 
 /**

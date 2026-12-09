@@ -201,7 +201,7 @@ function SignReference({ sign, onClose }: { sign: string; onClose(): void }) {
       const t0 = performance.now();
       const draw = (now: number) => {
         if (stop) return;
-        const f = d.frames[Math.floor(((now - t0) / 1000) * d.fps) % d.frames.length];
+        const f = d.frames[Math.floor((Math.max(0, now - t0) / 1000) * d.fps) % d.frames.length];
         const seg = (pts: [number, number][] | undefined, edges: [number, number][]) =>
           pts ? edges.map(([a, b]) => `M${(pts[a][0] * d.aspect).toFixed(3)} ${pts[a][1]}L${(pts[b][0] * d.aspect).toFixed(3)} ${pts[b][1]}`).join("") : "";
         el.querySelector("#ref-body")!.setAttribute("d", seg(f.p, REF_POSE_EDGES));

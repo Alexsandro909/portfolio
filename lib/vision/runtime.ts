@@ -1,4 +1,4 @@
-import type { HandLandmarker, PoseLandmarker } from "@mediapipe/tasks-vision";
+import type { FaceLandmarker, HandLandmarker, PoseLandmarker } from "@mediapipe/tasks-vision";
 import type { Landmark2D, VisionFrame, VisionNeeds } from "./types";
 
 /**
@@ -33,6 +33,10 @@ export async function createRuntime(): Promise<Runtime> {
   let pose: Promise<PoseLandmarker> | null = null;
   let handsReady: HandLandmarker | null = null;
   let poseReady: PoseLandmarker | null = null;
+  let face: Promise<FaceLandmarker> | null = null;
+  let faceReady: FaceLandmarker | null = null;
+  let lastFace: Landmark2D[] | null = null;
+  let faceTick = 0;
   let lastTs = -1;
 
   const loadHands = () =>
@@ -56,12 +60,21 @@ export async function createRuntime(): Promise<Runtime> {
       }),
     ).then((p) => (poseReady = p)));
 
+  const loadFace = () =>
+    (face ??= make((delegate) =>
+      vision.FaceLandmarker.createFromOptions(fileset, {
+        baseOptions: { modelAssetPath: `${BASE}/face_landmarker.task`, delegate },
+        runningMode: "VIDEO",
+        numFaces: 1,
+      }),
+    ).then((f) => (faceReady = f)));
+
   const strip = (pts: { x: number; y: number; z: number; visibility?: number }[]): Landmark2D[] =>
     pts.map((p) => ({ x: p.x, y: p.y, z: p.z, v: p.visibility ?? 1 }));
 
   return {
     async prepare(needs) {
-      await Promise.all([needs.hands ? loadHands() : null, needs.pose ? loadPose() : null]);
+      await Promise.all([needs.hands ? loadHands() : null, needs.pose ? loadPose() : null, needs.face ? loadFace() : null]);
     },
     detect(video, needs, now) {
       // MediaPipe requires strictly increasing timestamps across calls.
@@ -73,7 +86,8 @@ export async function createRuntime(): Promise<Runtime> {
         height: video.videoHeight,
         hands: [],
         pose: null,
-        ready: { hands: !!handsReady, pose: !!poseReady },
+        face: null,
+        ready: { hands: !!handsReady, pose: !!poseReady, face: !!faceReady },
       };
       if (needs.hands && handsReady) {
         const r = handsReady.detectForVideo(video, ts);
@@ -83,9 +97,18 @@ export async function createRuntime(): Promise<Runtime> {
         const r = poseReady.detectForVideo(video, ts);
         frame.pose = r.landmarks[0] ? strip(r.landmarks[0]) : null;
       }
+      // The face moves least and its model is the costliest, so it runs every other frame.
+      if (needs.face && faceReady) {
+        if (faceTick++ % 2 === 0 || !lastFace) {
+          const r = faceReady.detectForVideo(video, ts);
+          lastFace = r.faceLandmarks[0] ? strip(r.faceLandmarks[0]) : null;
+        }
+        frame.face = lastFace;
+      }
       return frame;
     },
     close() {
+      faceReady?.close();
       handsReady?.close();
       poseReady?.close();
     },

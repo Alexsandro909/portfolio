@@ -76,7 +76,7 @@ export const projectData: ProjectInput[] = [
       { value: "100%", label: "offline" },
     ],
     links: { private: true },
-    demo: { kind: "pipeline", note: "Animated pipeline with measured latencies" },
+    demo: { kind: "pipeline", note: "Pipeline replayed at measured speed" },
     underTheHood: [
       "Benchmarked Whisper small.en vs large-v3-turbo across clean, +10 dB and 0 dB noise; turbo added ~135 ms for no reliable gain, so small.en stays.",
       "Echo cancellation via WebRTC APM and RNNoise so Ramu doesn't hear itself.",
@@ -111,7 +111,7 @@ export const projectData: ProjectInput[] = [
     links: {
       repo: "https://github.com/machinesr/bottle_benchmark_script",
     },
-    demo: { kind: "model-compare", note: "Ground truth vs three models, synced 3D panes" },
+    demo: { kind: "flow", note: "Benchmark pipeline" },
     underTheHood: [
       "Sources: Objaverse, Amazon Berkeley Objects, Google Scanned Objects, Sketchfab, Thingiverse.",
       "The paper was submitted but not published — the publication fee wasn't paid before the deadline. The real result was learning 3D data end to end.",
@@ -143,7 +143,7 @@ export const projectData: ProjectInput[] = [
       { value: "3", label: "external integrations" },
     ],
     links: { live: "https://myrespondent.vercel.app/", private: true },
-    demo: { kind: "video", note: "Walkthrough" },
+    demo: { kind: "flow", note: "Architecture" },
   },
 
   // ── Featured ───────────────────────────────────────────────
@@ -222,7 +222,10 @@ export const projectData: ProjectInput[] = [
     skills: ["mediapipe", "sequence-models", "tensorflow", "opencv"],
     metrics: [],
     links: { repo: "https://github.com/machinesr/Sign-Language-Translator" },
-    demo: { kind: "video" },
+    demo: { kind: "sentence" },
+    underTheHood: [
+      "In the browser, separate pose, face and hand landmarkers stand in for Holistic. Features are rebuilt in the mirrored layout the model was trained on, and the Transformer runs in plain TypeScript.",
+    ],
   },
   {
     slug: "bebas-ai",
@@ -279,7 +282,7 @@ export const projectData: ProjectInput[] = [
     skills: ["react", "gemini"],
     metrics: [],
     links: { live: "https://recycraft.vercel.app/", repo: "https://github.com/joshualarido/RecyCraft" },
-    demo: { kind: "video" },
+    demo: { kind: "flow" },
   },
   {
     slug: "ai-news-detector",
@@ -332,7 +335,7 @@ export const projectData: ProjectInput[] = [
     skills: ["flutter", "mlkit", "pose-estimation", "fastapi", "websockets"],
     metrics: [],
     links: { private: true },
-    demo: { kind: "video" },
+    demo: { kind: "flow" },
   },
 
   // ── Lab ────────────────────────────────────────────────────

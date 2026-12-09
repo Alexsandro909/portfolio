@@ -35,7 +35,7 @@ export const projectSchema = z.object({
   }),
   award: z.string().optional(),
   demo: z.object({
-    kind: z.enum(["pose", "hands-math", "sign", "text", "detections", "model-compare", "pipeline", "video", "none"]),
+    kind: z.enum(["pose", "hands-math", "sign", "sentence", "text", "detections", "model-compare", "pipeline", "flow", "video", "none"]),
     note: z.string().optional(),
   }),
   underTheHood: z.array(z.string()).optional(),

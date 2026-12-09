@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { isLive } from "@/lib/demo-labels";
 import { ViewTransition } from "react";
 import type { Project } from "@/lib/project-schema";
 import { domains } from "@/lib/skills";
@@ -13,7 +14,7 @@ export const frameLabel = (p: Project) => `${p.domains.map((d) => domains[d]).jo
 /** Card poster and case-study demo frame share this name, so navigation morphs one into the other. */
 export const posterTransition = (slug: string) => `poster-${slug}`;
 
-const hasLiveDemo = (p: Project) => ["pose", "hands-math", "sign", "text"].includes(p.demo.kind);
+const hasLiveDemo = (p: Project) => isLive(p.demo.kind);
 
 export function ProjectCard({ project, size = "md" }: { project: Project; size?: "md" | "lg" }) {
   return (
