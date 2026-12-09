@@ -77,7 +77,10 @@ export function CameraGate({ slug, title, label, status, enable }: { slug: strin
 export function Loading({ what }: { what: string }) {
   return (
     <div className="absolute inset-0 flex items-center justify-center">
-      <p className="type-label animate-pulse rounded-sm bg-bg/80 px-3 py-2">Loading {what}…</p>
+      <p className="type-label flex items-center gap-2 rounded-sm bg-bg/80 px-3 py-2">
+        <span className="inline-block size-1.5 animate-pulse rounded-full bg-accent" aria-hidden />
+        Loading {what}…
+      </p>
     </div>
   );
 }

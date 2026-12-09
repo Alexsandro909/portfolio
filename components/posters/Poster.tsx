@@ -28,7 +28,7 @@ function Skeleton({
   edges,
   map,
   dot = 0.9,
-  line = "var(--text-dim)",
+  line = "var(--graphic-dim)",
   skip = [],
 }: {
   points: Pt[];
@@ -156,7 +156,7 @@ function Ramu() {
     <>
       {env.map((v, i) => {
         const h = Math.max(0.6, v * 22);
-        return <rect key={i} x={20 + i * w} y={40 - h} width={w * 0.55} height={h * 2} fill={i < env.length * 0.62 ? "var(--accent)" : "var(--text-dim)"} />;
+        return <rect key={i} x={20 + i * w} y={40 - h} width={w * 0.55} height={h * 2} fill={i < env.length * 0.62 ? "var(--accent)" : "var(--graphic-dim)"} />;
       })}
       {stages.map((s, i) => (
         <g key={s}>
@@ -164,7 +164,7 @@ function Ramu() {
             {s}
           </text>
           {i < stages.length - 1 && (
-            <text x={20 + i * 30 + 20} y={78} fontFamily="var(--font-mono)" fontSize={3.4} fill="var(--text-dim)">
+            <text x={20 + i * 30 + 20} y={78} fontFamily="var(--font-mono)" fontSize={3.4} fill="var(--graphic-dim)">
               →
             </text>
           )}
@@ -192,10 +192,10 @@ function Bottle() {
       <ellipse cx={cx} cy={orbitY} rx={orbitR} ry={orbitR * tilt} fill="none" stroke="var(--line-strong)" strokeWidth={0.4} />
       {Array.from({ length: 32 }, (_, i) => {
         const t = (i / 32) * Math.PI * 2;
-        return <circle key={i} cx={cx + orbitR * Math.cos(t)} cy={orbitY + orbitR * tilt * Math.sin(t)} r={0.8} fill={Math.sin(t) > 0 ? "var(--accent)" : "var(--text-dim)"} />;
+        return <circle key={i} cx={cx + orbitR * Math.cos(t)} cy={orbitY + orbitR * tilt * Math.sin(t)} r={0.8} fill={Math.sin(t) > 0 ? "var(--accent)" : "var(--graphic-dim)"} />;
       })}
       {rings.map((g, i) => (
-        <ellipse key={i} cx={cx} cy={g.y} rx={g.r} ry={g.r * tilt} fill="none" stroke="var(--text-dim)" strokeWidth={0.45} />
+        <ellipse key={i} cx={cx} cy={g.y} rx={g.r} ry={g.r * tilt} fill="none" stroke="var(--graphic-dim)" strokeWidth={0.45} />
       ))}
       {meridians.map((m) => (
         <polyline key={m} fill="none" stroke="var(--text-muted)" strokeWidth={0.45} points={rings.map((g) => `${cx + g.r * m},${g.y + g.r * tilt * Math.sqrt(1 - m * m)}`).join(" ")} />
@@ -245,7 +245,7 @@ function NewsDetector() {
         while (x < end) {
           const w = 4 + rand() * 12;
           const hot = rand() > 0.84;
-          segs.push(<rect key={x} x={x} y={18 + l * 8} width={w} height={2.6} rx={0.5} fill={hot ? "var(--accent)" : "var(--text-dim)"} opacity={hot ? 0.9 : 0.5} />);
+          segs.push(<rect key={x} x={x} y={18 + l * 8} width={w} height={2.6} rx={0.5} fill={hot ? "var(--accent)" : "var(--graphic-dim)"} opacity={hot ? 0.9 : 0.5} />);
           x += w + 2.4;
         }
         return <g key={l}>{segs}</g>;
@@ -268,13 +268,13 @@ function Bebas() {
     </g>
   );
   const arrow = (x1: number, y1: number, x2: number, y2: number) => (
-    <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="var(--text-dim)" strokeWidth={0.5} markerEnd="url(#arr)" />
+    <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="var(--graphic-dim)" strokeWidth={0.5} markerEnd="url(#arr)" />
   );
   return (
     <>
       <defs>
         <marker id="arr" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto">
-          <path d="M0 0 L6 3 L0 6 z" fill="var(--text-dim)" />
+          <path d="M0 0 L6 3 L0 6 z" fill="var(--graphic-dim)" />
         </marker>
       </defs>
       {box(10, 36, 24, 16, "yolo")}
@@ -313,11 +313,11 @@ function StreetChange() {
   const frame = (x: number, changed: boolean) => (
     <g>
       <rect x={x} y={20} width={64} height={52} fill="none" stroke="var(--line-strong)" strokeWidth={0.5} />
-      <line x1={x} y1={52} x2={x + 64} y2={52} stroke="var(--text-dim)" strokeWidth={0.4} />
-      <line x1={x + 22} y1={72} x2={x + 30} y2={52} stroke="var(--text-dim)" strokeWidth={0.4} />
-      <line x1={x + 42} y1={72} x2={x + 34} y2={52} stroke="var(--text-dim)" strokeWidth={0.4} />
-      <rect x={x + 6} y={30} width={14} height={22} fill="none" stroke="var(--text-dim)" strokeWidth={0.4} />
-      <rect x={x + 44} y={26} width={14} height={26} fill="none" stroke="var(--text-dim)" strokeWidth={0.4} />
+      <line x1={x} y1={52} x2={x + 64} y2={52} stroke="var(--graphic-dim)" strokeWidth={0.4} />
+      <line x1={x + 22} y1={72} x2={x + 30} y2={52} stroke="var(--graphic-dim)" strokeWidth={0.4} />
+      <line x1={x + 42} y1={72} x2={x + 34} y2={52} stroke="var(--graphic-dim)" strokeWidth={0.4} />
+      <rect x={x + 6} y={30} width={14} height={22} fill="none" stroke="var(--graphic-dim)" strokeWidth={0.4} />
+      <rect x={x + 44} y={26} width={14} height={26} fill="none" stroke="var(--graphic-dim)" strokeWidth={0.4} />
       {changed && (
         <>
           <line x1={x + 38} y1={52} x2={x + 38} y2={38} stroke="var(--text-muted)" strokeWidth={0.5} />

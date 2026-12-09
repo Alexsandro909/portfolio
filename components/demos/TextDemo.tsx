@@ -92,7 +92,10 @@ export function TextDemo() {
         {failed ? (
           <p className="mt-4 text-sm text-bad">Couldn&apos;t load the model.</p>
         ) : !model ? (
-          <p className="mt-4 animate-pulse text-sm text-muted">Loading model (360 KB)…</p>
+          <p className="mt-4 flex items-center gap-2 text-sm text-muted">
+            <span className="inline-block size-1.5 animate-pulse rounded-full bg-accent" aria-hidden />
+            Loading model (360 KB)…
+          </p>
         ) : !v ? (
           <p className="mt-4 text-sm text-muted">Paste some text to classify.</p>
         ) : (

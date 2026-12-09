@@ -206,7 +206,7 @@ export function PipelineDemo() {
                   style={{ width: `${(g.ms / total) * 100}%` }}
                 >
                   <span className="absolute inset-y-0 left-0 bg-accent/25" style={{ width: `${fill * 100}%` }} aria-hidden />
-                  <span className="absolute inset-0 flex items-center truncate px-2 font-mono text-[10px] text-muted">{g.label}</span>
+                  <span className="absolute inset-0 flex items-center truncate px-2 font-mono text-[10px] text-text">{g.label}</span>
                 </div>
               );
             })}

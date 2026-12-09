@@ -10,6 +10,18 @@ import { VisionHeroButton } from "@/components/vision/VisionHeroButton";
 import { Chip, StatusChips } from "@/components/ui/Chip";
 import { Poster } from "@/components/posters/Poster";
 
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  url: site.url,
+  jobTitle: site.title,
+  description: site.description,
+  affiliation: { "@type": "CollegeOrUniversity", name: "BINUS University" },
+  sameAs: [site.links.linkedin, site.links.github, site.links.github2],
+  knowsAbout: ["Computer vision", "3D reconstruction", "Speech recognition", "Machine learning", "Full-stack development"],
+};
+
 const tryIt = [
   { slug: "permafit", label: "Count your squats", input: "camera" },
   { slug: "math-gesture", label: "Answer with your fingers", input: "camera" },
@@ -29,6 +41,7 @@ export default function Home() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }} />
       <Hero poster={<HeroPoster />}>
         <p className="type-label">{site.heroLabel}</p>
         <h1 className="type-display mt-6">{site.name}</h1>

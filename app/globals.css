@@ -10,7 +10,8 @@
   --line-strong: rgb(255 255 255 / 0.16);
   --text: #ededef;
   --text-muted: #8b8b93;
-  --text-dim: #55555c;
+  --text-dim: #7c7c84; /* lowest text tier, still ≥ 4.5:1 on bg and surface */
+  --graphic-dim: #55555c; /* non-text strokes in posters */
   --accent: #c8ff3d;
   --accent-ink: #0a0a0b;
   --accent-text: #c8ff3d;
@@ -26,7 +27,8 @@
   --line-strong: rgb(0 0 0 / 0.16);
   --text: #0b0b0c;
   --text-muted: #5e5e66;
-  --text-dim: #9a9aa0;
+  --text-dim: #6b6b72;
+  --graphic-dim: #9a9aa0;
   --accent: #c8ff3d;
   --accent-ink: #0a0a0b;
   --accent-text: #3f6b00;
@@ -159,10 +161,14 @@ html.motion [data-reveal]:not([data-in]) {
   translate: 0 8px;
 }
 
-/* Decode titles: hold the final text back until the scramble finishes (failsafe after 1.2s). */
+/* Decode titles: hold the final text back briefly. If JS hasn't started the scramble within 0.5s
+   (slow device or network) the title just appears and the scramble is skipped, so it never delays LCP. */
 html.motion [data-decode]:not([data-decoded]) > .decode-final {
   opacity: 0;
-  animation: decode-failsafe 0s 1.2s forwards;
+  animation: decode-failsafe 0s 0.5s forwards;
+}
+html.motion [data-decode][data-live]:not([data-decoded]) > .decode-final {
+  animation: none;
 }
 @keyframes decode-failsafe {
   to {

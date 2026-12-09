@@ -5,6 +5,7 @@ import { Footer } from "@/components/site/Footer";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { RevealObserver } from "@/components/motion/RevealObserver";
 import { site } from "@/lib/site";
+import { pageMeta } from "@/lib/meta";
 import { VisionProvider } from "@/components/vision/VisionProvider";
 import { VisionPreview } from "@/components/vision/VisionPreview";
 import "./globals.css";
@@ -15,9 +16,9 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.name} — ${site.title}`, template: `%s — ${site.name}` },
-  description: site.description,
-  openGraph: { type: "website", siteName: site.name, url: site.url },
-  twitter: { card: "summary_large_image" },
+  ...pageMeta({ description: site.description, path: "/" }),
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
 };
 
 export const viewport: Viewport = {

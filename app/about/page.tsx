@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import { skillUsage } from "@/lib/content";
 import { domains, type DomainId } from "@/lib/skills";
 import { site } from "@/lib/site";
+import { pageMeta } from "@/lib/meta";
 import { Portrait } from "@/components/about/Portrait";
 import { DecodeText } from "@/components/motion/DecodeText";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "About",
   description: "Alexsandro — Computer Science at BINUS University, building AI that runs live.",
-};
+  path: "/about/",
+});
 
 const timeline = [
   { when: "Sep 2024", what: "Started Computer Science Global Class, BINUS University @Alam Sutra" },

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import Link from "next/link";
 import { projects } from "@/lib/content";
 import { DecodeText } from "@/components/motion/DecodeText";
@@ -6,10 +7,11 @@ import { CameraBanner } from "@/components/play/CameraBanner";
 import { LiveDemo } from "@/components/demos/LiveDemo";
 import { demoLabel, isLive } from "@/lib/demo-labels";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Play",
   description: "Try Alexsandro's models live in your browser — pose, hands, two sign language models and text. Nothing is uploaded.",
-};
+  path: "/play/",
+});
 
 const ORDER = ["permafit", "math-gesture", "handlingo", "sign-language-translator", "ai-news-detector"];
 

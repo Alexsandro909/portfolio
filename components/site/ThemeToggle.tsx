@@ -29,10 +29,12 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      aria-label={`Switch to ${next} theme`}
+      title={`Switch to ${next} theme`}
       className="type-label transition-colors duration-150 hover:text-text"
     >
-      {theme === "dark" ? "◐ dark" : "◑ light"}
+      <span aria-hidden>{theme === "dark" ? "◐ " : "◑ "}</span>
+      {theme}
+      <span className="sr-only"> theme, switch to {next}</span>
     </button>
   );
 }

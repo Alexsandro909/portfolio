@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { Suspense } from "react";
 import { projects } from "@/lib/content";
 import { WorkGrid, WorkGridFallback } from "@/components/work/WorkGrid";
 import { DecodeText } from "@/components/motion/DecodeText";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Work",
   description: "Computer vision, 3D, voice and full-stack projects by Alexsandro.",
-};
+  path: "/work/",
+});
 
 export default function WorkPage() {
   return (

@@ -13,6 +13,7 @@ import { PipelineDemo } from "@/components/demos/PipelineDemo";
 import { DetectionsDemo } from "@/components/demos/DetectionsDemo";
 import { FlowDemo } from "@/components/demos/FlowDemo";
 import { FLOWS } from "@/lib/flows";
+import { pageMeta } from "@/lib/meta";
 import { VideoDemo } from "@/components/demos/VideoDemo";
 import { VIDEOS } from "@/lib/videos";
 
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const { slug } = await params;
   const p = getProject(slug);
   if (!p) return {};
-  return { title: p.title, description: p.tagline };
+  return pageMeta({ title: p.title, description: p.tagline, path: `/work/${p.slug}/` });
 }
 
 

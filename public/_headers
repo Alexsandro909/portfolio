@@ -1,0 +1,12 @@
+# Next writes metadata images without an extension; serve them as PNG.
+/opengraph-image
+  Content-Type: image/png
+/work/*/opengraph-image
+  Content-Type: image/png
+
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+/models/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/media/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
