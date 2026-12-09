@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { projects } from "@/lib/content";
+import { DecodeText } from "@/components/motion/DecodeText";
 
 export const metadata: Metadata = {
   title: "Play",
@@ -14,7 +15,7 @@ export default function PlayPage() {
   return (
     <section className="container-page pt-16 md:pt-24">
       <p className="type-label">Play</p>
-      <h1 className="type-h1 mt-4 max-w-3xl">Try my models. No install.</h1>
+      <DecodeText as="h1" className="type-h1 mt-4 max-w-3xl" text="Try my models. No install." />
       <p className="mt-4 max-w-xl text-muted">
         Everything runs on your device — nothing is uploaded. Camera demos ask once, and you can switch the camera off
         at any time.

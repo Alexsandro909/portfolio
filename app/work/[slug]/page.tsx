@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { notFound } from "next/navigation";
 import { getProject, neighbours, projects, teamLabel } from "@/lib/content";
 import { Chip, StatusChips } from "@/components/ui/Chip";
 import { Poster } from "@/components/posters/Poster";
+import { DecodeText } from "@/components/motion/DecodeText";
+import { posterTransition } from "@/components/work/ProjectCard";
 
 export const dynamicParams = false;
 
@@ -53,7 +56,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
       </nav>
 
       <header className="mt-6">
-        <h1 className="type-h1 max-w-4xl">{p.title}</h1>
+        <DecodeText as="h1" className="type-h1 max-w-4xl" text={p.title} />
         <p className="mt-4 max-w-2xl text-xl leading-8 text-muted">{p.tagline}</p>
         <div className="mt-6 flex flex-wrap items-center gap-2">
           {p.award && <Chip tone="accent">🏆 {p.award}</Chip>}
@@ -79,14 +82,16 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
 
       {p.demo.kind !== "none" && (
         <section aria-label="Demo" className="mt-12">
-          <div className="relative aspect-[16/10] overflow-hidden rounded-sm border border-line bg-surface">
-            <Poster slug={p.slug} title={p.title} />
-            <p className="type-label absolute top-4 left-4">{p.demo.note ?? demoLabel[p.demo.kind]}</p>
-          </div>
+          <ViewTransition name={posterTransition(p.slug)} share="morph" default="none">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-sm border border-line bg-surface">
+              <Poster slug={p.slug} title={p.title} />
+              <p className="type-label absolute top-4 left-4">{p.demo.note ?? demoLabel[p.demo.kind]}</p>
+            </div>
+          </ViewTransition>
         </section>
       )}
 
-      <dl className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-line bg-line md:grid-cols-5">
+      <dl data-reveal className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-line bg-line md:grid-cols-5">
         {glance.map((g) => (
           <div key={g.k} className="bg-bg p-4">
             <dt className="type-label">{g.k}</dt>
@@ -95,7 +100,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
         ))}
       </dl>
 
-      <div className="mt-16 grid gap-16 md:grid-cols-12">
+      <div data-reveal className="mt-16 grid gap-16 md:grid-cols-12">
         {p.built.length > 0 && (
           <section className="md:col-span-6">
             <h2 className="type-label">What I built</h2>
@@ -116,7 +121,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
       </div>
 
       {p.metrics.length > 0 && (
-        <section className="mt-16">
+        <section data-reveal className="mt-16">
           <h2 className="type-label">Result</h2>
           <dl className="mt-4 grid gap-px overflow-hidden rounded-sm border border-line bg-line sm:grid-cols-3">
             {p.metrics.map((m) => (

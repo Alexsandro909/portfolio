@@ -1,8 +1,10 @@
 import Link from "next/link";
-import { byTier, projects, skillUsage } from "@/lib/content";
+import { byTier, projects, skillUsage, teamLabel } from "@/lib/content";
 import { domains, type DomainId } from "@/lib/skills";
 import { site } from "@/lib/site";
-import { ProjectCard } from "@/components/work/ProjectCard";
+import { ProjectCard, frameLabel, posterTransition } from "@/components/work/ProjectCard";
+import { Viewfinder } from "@/components/work/Viewfinder";
+import { Chip, StatusChips } from "@/components/ui/Chip";
 import { Poster } from "@/components/posters/Poster";
 
 const tryIt = [
@@ -64,23 +66,57 @@ export default function Home() {
         </dl>
       </section>
 
-      {/* Selected work — pinned viewfinder arrives in M3 */}
-      <section className="container-page mt-40">
+      {/* Selected work: pinned viewfinder on desktop, card grid below lg */}
+      <section data-reveal className="container-page mt-40">
         <div className="flex items-end justify-between">
           <h2 className="type-label">Selected work</h2>
           <Link href="/work/" className="text-sm text-muted hover:text-text">
             All {projects.length} projects →
           </Link>
         </div>
-        <div className="mt-8 grid gap-4 md:grid-cols-2">
+        <div className="mt-8 grid gap-4 md:grid-cols-2 lg:hidden">
           {flagships.map((p) => (
             <ProjectCard key={p.slug} project={p} size="lg" />
           ))}
         </div>
+        <div className="hidden lg:block">
+          <Viewfinder
+            items={flagships.map((p) => ({
+              slug: p.slug,
+              href: `/work/${p.slug}/`,
+              title: p.title,
+              label: frameLabel(p),
+              transition: posterTransition(p.slug),
+              poster: <Poster slug={p.slug} title={p.title} />,
+              body: (
+                <>
+                  <h3 className="type-h2 mt-4">{p.title}</h3>
+                  <p className="mt-4 max-w-md text-lg leading-7 text-muted">{p.tagline}</p>
+                  {p.metrics[0] && (
+                    <p className="mt-6 flex items-baseline gap-3">
+                      <span className="font-mono text-2xl">{p.metrics[0].value}</span>
+                      <span className="type-label">{p.metrics[0].label}</span>
+                    </p>
+                  )}
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    <StatusChips status={p.status} />
+                    <Chip>{teamLabel(p)}</Chip>
+                  </div>
+                  <Link
+                    href={`/work/${p.slug}/`}
+                    className="mt-8 inline-flex w-fit items-center gap-2 text-sm underline-offset-4 hover:underline"
+                  >
+                    Case study →
+                  </Link>
+                </>
+              ),
+            }))}
+          />
+        </div>
       </section>
 
       {/* Try it */}
-      <section className="container-page mt-40">
+      <section data-reveal className="container-page mt-40">
         <div className="flex items-end justify-between">
           <h2 className="type-label">Try it — runs in your browser</h2>
           <Link href="/play/" className="text-sm text-muted hover:text-text">
@@ -108,7 +144,7 @@ export default function Home() {
       </section>
 
       {/* Capabilities */}
-      <section className="container-page mt-40">
+      <section data-reveal className="container-page mt-40">
         <h2 className="type-label">Capabilities</h2>
         <div className="mt-8 grid gap-px overflow-hidden rounded-sm border border-line bg-line md:grid-cols-4">
           {(Object.keys(domains) as DomainId[]).map((d) => (
@@ -130,7 +166,7 @@ export default function Home() {
 
       {/* Now building */}
       {lab.length > 0 && (
-        <section className="container-page mt-40">
+        <section data-reveal className="container-page mt-40">
           <h2 className="type-label">Now building</h2>
           <ul className="mt-6 divide-y divide-line border-y border-line">
             {lab.map((p) => (

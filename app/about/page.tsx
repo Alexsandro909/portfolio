@@ -3,6 +3,7 @@ import { skillUsage } from "@/lib/content";
 import { domains, type DomainId } from "@/lib/skills";
 import { site } from "@/lib/site";
 import { Portrait } from "@/components/about/Portrait";
+import { DecodeText } from "@/components/motion/DecodeText";
 
 export const metadata: Metadata = {
   title: "About",
@@ -25,7 +26,7 @@ export default function AboutPage() {
       <div className="grid gap-12 md:grid-cols-12">
         <div className="md:col-span-7">
           <p className="type-label">About</p>
-          <h1 className="type-h1 mt-4">{site.name}</h1>
+          <DecodeText as="h1" className="type-h1 mt-4" text={site.name} />
           <p className="mt-2 text-muted">{site.subline}</p>
           <div className="mt-8 max-w-xl space-y-4 text-lg leading-8">
             <p>CS student at BINUS University (Global Class, GPA 3.85).</p>
@@ -46,7 +47,7 @@ export default function AboutPage() {
         </div>
       </div>
 
-      <div className="mt-32">
+      <div data-reveal className="mt-32">
         <h2 className="type-label">Timeline</h2>
         <ol className="mt-6 divide-y divide-line border-y border-line">
           {timeline.map((t) => (
@@ -58,7 +59,7 @@ export default function AboutPage() {
         </ol>
       </div>
 
-      <div className="mt-32">
+      <div data-reveal className="mt-32">
         <h2 className="type-label">Skills — with proof</h2>
         <div className="mt-6 grid gap-8 md:grid-cols-4">
           {(Object.keys(domains) as DomainId[]).map((d) => (
