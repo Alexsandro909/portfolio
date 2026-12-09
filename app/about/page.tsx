@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { skillUsage } from "@/lib/content";
 import { domains, type DomainId } from "@/lib/skills";
 import { site } from "@/lib/site";
+import { Portrait } from "@/components/about/Portrait";
 
 export const metadata: Metadata = {
   title: "About",
@@ -40,9 +41,8 @@ export default function AboutPage() {
             Download CV ↓
           </a>
         </div>
-        {/* Cut-out photo with landmark overlay arrives in M2 */}
         <div className="md:col-span-5">
-          <div className="aspect-[4/5] rounded-sm border border-line bg-surface" aria-hidden />
+          <Portrait />
         </div>
       </div>
 

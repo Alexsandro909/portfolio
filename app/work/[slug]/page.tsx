@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProject, neighbours, projects, teamLabel } from "@/lib/content";
 import { Chip, StatusChips } from "@/components/ui/Chip";
+import { Poster } from "@/components/posters/Poster";
 
 export const dynamicParams = false;
 
@@ -78,8 +79,9 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
 
       {p.demo.kind !== "none" && (
         <section aria-label="Demo" className="mt-12">
-          <div className="relative flex aspect-[16/9] items-center justify-center rounded-sm border border-line bg-surface">
-            <p className="type-label">{p.demo.note ?? demoLabel[p.demo.kind]}</p>
+          <div className="relative aspect-[16/10] overflow-hidden rounded-sm border border-line bg-surface">
+            <Poster slug={p.slug} title={p.title} />
+            <p className="type-label absolute top-4 left-4">{p.demo.note ?? demoLabel[p.demo.kind]}</p>
           </div>
         </section>
       )}

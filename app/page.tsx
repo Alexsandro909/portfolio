@@ -3,6 +3,13 @@ import { byTier, projects, skillUsage } from "@/lib/content";
 import { domains, type DomainId } from "@/lib/skills";
 import { site } from "@/lib/site";
 import { ProjectCard } from "@/components/work/ProjectCard";
+import { Poster } from "@/components/posters/Poster";
+
+const tryIt = [
+  { slug: "permafit", label: "Count your squats", input: "camera" },
+  { slug: "math-gesture", label: "Answer with your fingers", input: "camera" },
+  { slug: "ai-news-detector", label: "Is this article AI?", input: "text" },
+];
 
 export default function Home() {
   const flagships = byTier("flagship");
@@ -70,6 +77,34 @@ export default function Home() {
             <ProjectCard key={p.slug} project={p} size="lg" />
           ))}
         </div>
+      </section>
+
+      {/* Try it */}
+      <section className="container-page mt-40">
+        <div className="flex items-end justify-between">
+          <h2 className="type-label">Try it — runs in your browser</h2>
+          <Link href="/play/" className="text-sm text-muted hover:text-text">
+            All demos →
+          </Link>
+        </div>
+        <ul className="mt-8 grid gap-4 md:grid-cols-3">
+          {tryIt.map((t) => (
+            <li key={t.slug}>
+              <Link
+                href="/play/"
+                className="group block rounded-sm border border-line bg-surface p-4 transition-colors duration-300 hover:border-line-strong"
+              >
+                <div className="aspect-[16/10] overflow-hidden rounded-sm bg-surface-2">
+                  <Poster slug={t.slug} title={t.label} />
+                </div>
+                <p className="mt-4 flex items-baseline justify-between gap-4">
+                  <span className="font-medium">{t.label}</span>
+                  <span className="type-label">{t.input}</span>
+                </p>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* Capabilities */}
