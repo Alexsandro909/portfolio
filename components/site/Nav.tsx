@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { nav, site } from "@/lib/site";
+import { VisionToggle } from "@/components/vision/VisionToggle";
 
 export function Nav() {
   const pathname = usePathname();
@@ -13,7 +14,7 @@ export function Nav() {
           {site.name}
         </Link>
         <nav aria-label="Primary">
-          <ul className="flex items-center gap-6">
+          <ul className="flex items-center gap-4 sm:gap-6">
             {nav.map((item) => {
               const active = pathname.startsWith(item.href);
               return (
@@ -30,6 +31,9 @@ export function Nav() {
                 </li>
               );
             })}
+            <li>
+              <VisionToggle />
+            </li>
           </ul>
         </nav>
       </div>

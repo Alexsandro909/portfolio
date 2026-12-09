@@ -5,6 +5,8 @@ import { Footer } from "@/components/site/Footer";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { RevealObserver } from "@/components/motion/RevealObserver";
 import { site } from "@/lib/site";
+import { VisionProvider } from "@/components/vision/VisionProvider";
+import { VisionPreview } from "@/components/vision/VisionPreview";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -47,11 +49,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <Nav />
-        <main id="main" className="flex-1">
-          {children}
-        </main>
-        <Footer />
+        <VisionProvider>
+          <Nav />
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+          <VisionPreview />
+        </VisionProvider>
         <SmoothScroll />
         <RevealObserver />
       </body>

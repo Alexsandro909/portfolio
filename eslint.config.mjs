@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored MediaPipe runtime (scripts/fetch-models.mjs).
+    "public/models/**",
   ]),
 ]);
 

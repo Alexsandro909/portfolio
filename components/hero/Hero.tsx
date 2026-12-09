@@ -4,6 +4,9 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Brackets } from "@/components/motion/Brackets";
 import { STAGES } from "./targets";
 import type { Field, FieldInput } from "./engine";
+import { useVision, useVisionFrames } from "@/components/vision/VisionProvider";
+import { useInView } from "@/lib/hooks/useInView";
+import { readHand, type HeroGesture } from "@/lib/vision/gesture";
 
 const NAV_H = 56;
 
@@ -29,6 +32,37 @@ export function Hero({ poster, children }: { poster: ReactNode; children: ReactN
   const stage = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
   const [active, setActive] = useState(0);
+  const input = useRef<FieldInput>({ progress: 0, mouse: null, force: null });
+  const [gesture, setGesture] = useState<HeroGesture | null>(null);
+  const reticle = useRef<HTMLSpanElement>(null);
+
+  // Vision mode: the hand drives the particles while the hero is on screen.
+  const vision = useVision();
+  const heroInView = useInView(track, "0px");
+  const handsOn = vision.enabled && heroInView && ready;
+  useVisionFrames(
+    { hands: true },
+    (f) => {
+      const h = f.hands[0];
+      if (!h) {
+        input.current.force = null;
+        setGesture(null);
+        return;
+      }
+      const g = readHand(h);
+      // Mirrored, and the central 2/3 of the camera frame spans the whole figure and a bit beyond.
+      const fx = (0.5 - g.x) * 3;
+      const fy = (0.5 - g.y) * 3;
+      input.current.force = { kind: g.kind, x: fx, y: fy };
+      // Reticle on the tracked point, in stage-box percentages (figure unit = half the box).
+      reticle.current?.style.setProperty("translate", `${50 + fx * 50}cqw ${50 - fy * 50}cqh`);
+      setGesture(g.kind);
+    },
+    { active: handsOn },
+  );
+  useEffect(() => {
+    if (!handsOn) input.current.force = null;
+  }, [handsOn]);
 
   useEffect(() => {
     if (!document.documentElement.classList.contains("motion")) return;
@@ -36,7 +70,7 @@ export function Hero({ poster, children }: { poster: ReactNode; children: ReactN
     const canvasEl = canvas.current!;
     const stageEl = stage.current!;
 
-    const state: FieldInput = { progress: 0, mouse: null };
+    const state = input.current;
     let field: Field | null = null;
     let visible = true;
     let cancelled = false;
@@ -126,6 +160,32 @@ export function Hero({ poster, children }: { poster: ReactNode; children: ReactN
             >
               <div className={`absolute inset-0 transition-opacity duration-700 ${ready ? "opacity-0" : "opacity-100"}`}>{poster}</div>
               <Brackets key={s.id} label={`${s.label} · ${s.caption}`} on />
+              {handsOn && gesture && (
+                <span className="absolute inset-0 [container-type:size]" aria-hidden>
+                  <span
+                    ref={reticle}
+                    className={`absolute top-0 left-0 -mt-3 -ml-3 block size-6 rounded-full border border-accent transition-[translate,scale] duration-100 ease-out ${
+                      gesture === "grab" ? "scale-50 bg-accent/40" : gesture === "scatter" ? "scale-150 opacity-60" : ""
+                    }`}
+                  />
+                </span>
+              )}
+              {handsOn && vision.status === "on" && (
+                <p className="type-label absolute top-full right-0 left-0 mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1 lg:justify-start" aria-live="polite">
+                  {(
+                    [
+                      ["point", "point → attract"],
+                      ["grab", "pinch → grab"],
+                      ["scatter", "open palm → scatter"],
+                    ] as const
+                  ).map(([k, t]) => (
+                    <span key={k} className={gesture === k ? "text-accent-text" : "text-dim"}>
+                      {t}
+                    </span>
+                  ))}
+                  {!gesture && <span className="text-muted">· show a hand</span>}
+                </p>
+              )}
             </div>
           </div>
         </div>

@@ -7,6 +7,8 @@ import { Chip, StatusChips } from "@/components/ui/Chip";
 import { Poster } from "@/components/posters/Poster";
 import { DecodeText } from "@/components/motion/DecodeText";
 import { posterTransition } from "@/components/work/ProjectCard";
+import { LiveDemo } from "@/components/demos/LiveDemo";
+import { demoLabel, isLive } from "@/lib/demo-labels";
 
 export const dynamicParams = false;
 
@@ -21,16 +23,6 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   return { title: p.title, description: p.tagline };
 }
 
-const demoLabel: Record<string, string> = {
-  pose: "Live demo · count your reps with your webcam",
-  "hands-math": "Live demo · answer with your fingers",
-  sign: "Live demo · sign to your webcam",
-  text: "Live demo · paste an article",
-  detections: "Sample detections",
-  "model-compare": "3D comparison",
-  pipeline: "Pipeline",
-  video: "Walkthrough",
-};
 
 export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
   const { slug } = await params;
@@ -83,10 +75,16 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
       {p.demo.kind !== "none" && (
         <section aria-label="Demo" className="mt-12">
           <ViewTransition name={posterTransition(p.slug)} share="morph" default="none">
-            <div className="relative aspect-[16/10] overflow-hidden rounded-sm border border-line bg-surface">
-              <Poster slug={p.slug} title={p.title} />
-              <p className="type-label absolute top-4 left-4">{p.demo.note ?? demoLabel[p.demo.kind]}</p>
-            </div>
+            {isLive(p.demo.kind) ? (
+              <div>
+                <LiveDemo kind={p.demo.kind} slug={p.slug} title={p.title} label={p.demo.note ?? demoLabel[p.demo.kind]} />
+              </div>
+            ) : (
+              <div className="relative aspect-[16/10] overflow-hidden rounded-sm border border-line bg-surface">
+                <Poster slug={p.slug} title={p.title} />
+                <p className="type-label absolute top-4 left-4">{p.demo.note ?? demoLabel[p.demo.kind]}</p>
+              </div>
+            )}
           </ViewTransition>
         </section>
       )}

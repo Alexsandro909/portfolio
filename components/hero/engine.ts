@@ -19,6 +19,8 @@ uniform vec2 uCenter;
 uniform vec2 uScale;
 uniform vec2 uMouse;
 uniform vec2 uAspect;
+uniform vec2 uForce;
+uniform float uForceK;
 out float vAccent;
 out float vAlpha;
 
@@ -57,6 +59,19 @@ void main() {
   float push = uMouseOn * (1.0 - smoothstep(0.0, 0.16, dist)) * 0.05;
   ndc += (d / max(dist, 1e-4)) / uAspect * push;
 
+  // Vision mode. uForceK > 0: pull toward the hand (fingertip, or a pinch = strong grab);
+  // uForceK < 0: an open palm blows particles outward.
+  vec2 fd = (ndc - uForce) * uAspect;
+  float fdist = length(fd);
+  if (uForceK > 0.0) {
+    float reach = mix(0.36, 0.6, clamp(uForceK - 0.85, 0.0, 1.0));
+    float pull = (1.0 - smoothstep(reach * 0.35, reach, fdist)) * min(uForceK, 0.94) * (0.7 + 0.3 * aSeed.z);
+    ndc = mix(ndc, uForce + (fd / uAspect) * 0.18, pull);
+  } else if (uForceK < 0.0) {
+    float blow = (1.0 - smoothstep(0.0, 0.75, fdist)) * -uForceK * (0.2 + 0.18 * aSeed.y);
+    ndc += (fd / max(fdist, 1e-4)) / uAspect * blow;
+  }
+
   gl_Position = vec4(ndc, 0.0, 1.0);
   // accent: 1 = keypoint (bigger, opaque), 0.75 = accent colour only.
   float key = step(0.9, accent);
@@ -86,6 +101,8 @@ export type FieldInput = {
   progress: number;
   /** Pointer in canvas NDC, or null when there's no mouse over the page. */
   mouse: [number, number] | null;
+  /** Vision mode hand, in figure units (stage box = -1..1, y up). */
+  force: { x: number; y: number; kind: "point" | "grab" | "scatter" } | null;
 };
 
 export type Field = { start(): void; stop(): void; layout(): void; setColors(base: string, accent: string): void; destroy(): void };
@@ -148,6 +165,7 @@ export function createField(
   const uProgress = u("uProgress"), uTime = u("uTime"), uSize = u("uSize"), uMouseOn = u("uMouseOn");
   const uCenter = u("uCenter"), uScale = u("uScale"), uMouse = u("uMouse"), uAspect = u("uAspect");
   const uBase = u("uBase"), uAccent = u("uAccent");
+  const uForce = u("uForce"), uForceK = u("uForceK");
 
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -160,6 +178,9 @@ export function createField(
   let progress = input().progress;
   const mouse = [0, 0];
   let mouseOn = 0;
+  const force = [0, 0];
+  let forceK = 0;
+  const fig = { cx: 0, cy: 0, sx: 1, sy: 1 };
   const t0 = performance.now();
 
   const layout = () => {
@@ -173,9 +194,13 @@ export function createField(
     const c = canvas.getBoundingClientRect();
     const s = stage.getBoundingClientRect();
     const side = Math.min(s.width, s.height);
-    gl.uniform2f(uCenter, ((s.left + s.width / 2 - c.left) / c.width) * 2 - 1, 1 - ((s.top + s.height / 2 - c.top) / c.height) * 2);
+    fig.cx = ((s.left + s.width / 2 - c.left) / c.width) * 2 - 1;
+    fig.cy = 1 - ((s.top + s.height / 2 - c.top) / c.height) * 2;
     // One figure unit = half the stage box.
-    gl.uniform2f(uScale, side / c.width, side / c.height);
+    fig.sx = side / c.width;
+    fig.sy = side / c.height;
+    gl.uniform2f(uCenter, fig.cx, fig.cy);
+    gl.uniform2f(uScale, fig.sx, fig.sy);
     gl.uniform2f(uAspect, c.width / c.height, 1);
     // Point size scales gently with the figure so 8k particles on a phone don't look sparse.
     gl.uniform1f(uSize, Math.max(1.4, Math.min(2.6, side / 220)) * dpr * (count < 12000 ? 1.25 : 1));
@@ -189,11 +214,24 @@ export function createField(
       mouse[1] += (inp.mouse[1] - mouse[1]) * 0.25;
     }
     mouseOn += ((inp.mouse ? 1 : 0) - mouseOn) * 0.08;
+    const f = inp.force;
+    if (f) {
+      const tx = fig.cx + f.x * fig.sx;
+      const ty = fig.cy + f.y * fig.sy;
+      // Snap on the first frame a hand appears, then follow smoothly.
+      const k = Math.abs(forceK) < 0.02 ? 1 : 0.35;
+      force[0] += (tx - force[0]) * k;
+      force[1] += (ty - force[1]) * k;
+    }
+    const targetK = !f ? 0 : f.kind === "grab" ? 1.6 : f.kind === "scatter" ? -1 : 0.85;
+    forceK += (targetK - forceK) * (f?.kind === "scatter" ? 0.2 : 0.1);
 
     gl.uniform1f(uProgress, progress);
     gl.uniform1f(uTime, (now - t0) / 1000);
     gl.uniform2f(uMouse, mouse[0], mouse[1]);
     gl.uniform1f(uMouseOn, mouseOn);
+    gl.uniform2f(uForce, force[0], force[1]);
+    gl.uniform1f(uForceK, forceK);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.drawArrays(gl.POINTS, 0, count);
     if (first) {

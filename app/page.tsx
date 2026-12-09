@@ -6,6 +6,7 @@ import { ProjectCard, frameLabel, posterTransition } from "@/components/work/Pro
 import { Viewfinder } from "@/components/work/Viewfinder";
 import { Hero } from "@/components/hero/Hero";
 import { HeroPoster } from "@/components/hero/HeroPoster";
+import { VisionHeroButton } from "@/components/vision/VisionHeroButton";
 import { Chip, StatusChips } from "@/components/ui/Chip";
 import { Poster } from "@/components/posters/Poster";
 
@@ -39,12 +40,7 @@ export default function Home() {
           >
             View work →
           </Link>
-          <Link
-            href="/play/"
-            className="inline-flex h-11 items-center rounded-sm border border-line px-5 transition-colors duration-150 hover:border-line-strong"
-          >
-            Try the demos
-          </Link>
+          <VisionHeroButton />
         </div>
         <p className="type-label mt-10 flex items-center gap-2 lg:mt-16">
           <span className="inline-block size-1.5 rounded-full bg-accent" aria-hidden />
