@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 const timeline = [
   { when: "Sep 2024", what: "Started Computer Science Global Class, BINUS University @Alam Sutra" },
-  { when: "May 2025", what: "RecyCraft — GDG Hackathon 2025" },
+  { when: "May 2025", what: "RecyCraft — GDG Hackathon 2025, my first project (frontend)" },
   { when: "Oct 2025", what: "🏆 2nd place, Study2Challenge 2025 (national) — PermaFit" },
   { when: "2026", what: "Research paper on single-view 3D reconstruction submitted" },
   { when: "2026", what: "Ramu — an offline voice assistant" },

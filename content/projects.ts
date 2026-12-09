@@ -234,7 +234,7 @@ export const projectData: ProjectInput[] = [
     order: 8,
     status: [],
     domains: ["vision"],
-    team: { size: 2, credits: [{ name: "Calvin Wu", url: "https://github.com/5calvinw" }] },
+    team: { size: 3, credits: [{ name: "Calvin Wu", url: "https://github.com/5calvinw" }] },
     role: "Trained & built the models",
     built: [
       "YOLO detector that finds each plastic item",
@@ -260,7 +260,7 @@ export const projectData: ProjectInput[] = [
     tier: "featured",
     order: 9,
     status: ["live"],
-    domains: ["vision", "fullstack"],
+    domains: ["fullstack"],
     team: {
       size: 5,
       credits: [
@@ -269,14 +269,14 @@ export const projectData: ProjectInput[] = [
         { name: "Wira42069", url: "https://github.com/Wira42069" },
       ],
     },
-    role: "AI features + some frontend",
+    role: "Frontend — my first project",
     built: [
-      "Gemini-powered recyclability check and craft-idea generation",
-      "Offline collection with IndexedDB, and combining saved items into bigger crafts",
+      "Built the React + Tailwind frontend: scan flow, results, craft ideas",
+      "Offline collection UI on IndexedDB, plus combining saved items into bigger crafts",
     ],
     how: "Describe or photograph an item; Gemini decides if it's recyclable and proposes crafts with images. Items you aren't ready to use are saved offline and can be combined later.",
     stack: ["React", "Gemini API", "IndexedDB", "Tailwind"],
-    skills: ["gemini", "react"],
+    skills: ["react", "gemini"],
     metrics: [],
     links: { live: "https://recycraft.vercel.app/", repo: "https://github.com/joshualarido/RecyCraft" },
     demo: { kind: "video" },
@@ -291,7 +291,7 @@ export const projectData: ProjectInput[] = [
     order: 10,
     status: ["live"],
     domains: ["voice-language"],
-    team: { size: 2, credits: [{ name: "Calvin Wu", url: "https://github.com/5calvinw" }] },
+    team: { size: 3, credits: [{ name: "Calvin Wu", url: "https://github.com/5calvinw" }] },
     role: "Trained the model",
     built: [
       "Compared Linear SVM, Logistic Regression and Naive Bayes on TF-IDF 1–2-grams",
