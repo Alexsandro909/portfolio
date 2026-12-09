@@ -4,6 +4,8 @@ import { domains, type DomainId } from "@/lib/skills";
 import { site } from "@/lib/site";
 import { ProjectCard, frameLabel, posterTransition } from "@/components/work/ProjectCard";
 import { Viewfinder } from "@/components/work/Viewfinder";
+import { Hero } from "@/components/hero/Hero";
+import { HeroPoster } from "@/components/hero/HeroPoster";
 import { Chip, StatusChips } from "@/components/ui/Chip";
 import { Poster } from "@/components/posters/Poster";
 
@@ -26,8 +28,7 @@ export default function Home() {
 
   return (
     <>
-      {/* Hero — particle field arrives in M4 */}
-      <section className="container-page flex min-h-[calc(100svh-56px)] flex-col justify-center py-24">
+      <Hero poster={<HeroPoster />}>
         <p className="type-label">{site.heroLabel}</p>
         <h1 className="type-display mt-6">{site.name}</h1>
         <p className="mt-6 max-w-xl text-xl leading-8 text-muted md:text-2xl md:leading-9">{site.heroLine}</p>
@@ -45,11 +46,11 @@ export default function Home() {
             Try the demos
           </Link>
         </div>
-        <p className="type-label mt-16 flex items-center gap-2">
+        <p className="type-label mt-10 flex items-center gap-2 lg:mt-16">
           <span className="inline-block size-1.5 rounded-full bg-accent" aria-hidden />
           {site.status}
         </p>
-      </section>
+      </Hero>
 
       {/* Proof strip */}
       <section className="border-y border-line">

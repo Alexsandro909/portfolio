@@ -170,6 +170,20 @@ html.motion [data-decode]:not([data-decoded]) > .decode-final {
   }
 }
 
+/* Home hero: pinned only when motion is on; otherwise a plain one-screen section. */
+html.motion .hero-track {
+  height: 220svh;
+}
+html.motion .hero-pin {
+  position: sticky;
+  top: 56px;
+}
+@media (width >= 64rem) {
+  html.motion .hero-index {
+    display: block;
+  }
+}
+
 /* Detection brackets on project cards. */
 .brackets {
   position: absolute;
