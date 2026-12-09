@@ -16,6 +16,7 @@ export default function WorkPage() {
     <section className="container-page pt-16 md:pt-24">
       <p className="type-label">Work · {projects.length} projects</p>
       <DecodeText as="h1" className="type-h1 mt-4 max-w-3xl" text="Things I built that run live." />
+      <h2 className="sr-only">All projects</h2>
       <Suspense fallback={<WorkGridFallback projects={projects} />}>
         <WorkGrid projects={projects} />
       </Suspense>
