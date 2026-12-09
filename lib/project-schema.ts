@@ -15,7 +15,7 @@ export const projectSchema = z.object({
   period: z.string(),
   tier: z.enum(["flagship", "featured", "lab"]),
   order: z.number().int(),
-  status: z.array(z.enum(["live", "award", "research", "private", "in-progress", "experimental"])),
+  status: z.array(z.enum(["live", "award", "research", "private", "in-progress", "experimental", "offline"])),
   domains: z.array(domainId).min(1),
   team: z.object({
     size: z.number().int().min(1),

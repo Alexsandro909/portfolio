@@ -19,6 +19,7 @@ const statusLabel: Record<Project["status"][number], string> = {
   private: "Private",
   "in-progress": "In progress",
   experimental: "Experimental",
+  offline: "Offline",
 };
 
 export function StatusChips({ status }: { status: Project["status"] }) {

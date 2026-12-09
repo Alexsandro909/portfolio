@@ -142,8 +142,8 @@ export const projectData: ProjectInput[] = [
       { value: "4", label: "apps & packages" },
       { value: "3", label: "external integrations" },
     ],
-    links: { live: "https://myrespondent.vercel.app/", private: true },
-    demo: { kind: "flow", note: "Architecture" },
+    links: { live: "https://myrespondent.app/", private: true },
+    demo: { kind: "video", note: "Walkthrough" },
   },
 
   // ── Featured ───────────────────────────────────────────────
@@ -262,7 +262,7 @@ export const projectData: ProjectInput[] = [
     period: "May 2025",
     tier: "featured",
     order: 9,
-    status: ["live"],
+    status: ["offline"],
     domains: ["fullstack"],
     team: {
       size: 5,
@@ -281,7 +281,7 @@ export const projectData: ProjectInput[] = [
     stack: ["React", "Gemini API", "IndexedDB", "Tailwind"],
     skills: ["react", "gemini"],
     metrics: [],
-    links: { live: "https://recycraft.vercel.app/", repo: "https://github.com/joshualarido/RecyCraft" },
+    links: { repo: "https://github.com/joshualarido/RecyCraft" },
     demo: { kind: "flow" },
   },
   {

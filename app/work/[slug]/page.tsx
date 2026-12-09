@@ -13,6 +13,8 @@ import { PipelineDemo } from "@/components/demos/PipelineDemo";
 import { DetectionsDemo } from "@/components/demos/DetectionsDemo";
 import { FlowDemo } from "@/components/demos/FlowDemo";
 import { FLOWS } from "@/lib/flows";
+import { VideoDemo } from "@/components/demos/VideoDemo";
+import { VIDEOS } from "@/lib/videos";
 
 export const dynamicParams = false;
 
@@ -72,7 +74,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
               {p.links.extraRepo.label} ↗
             </a>
           )}
-          {p.links.private && <span className="ml-2 text-sm text-muted">🔒 Private codebase — walkthrough on request</span>}
+          {p.links.private && <span className="ml-2 text-sm text-muted">🔒 Private codebase</span>}
         </div>
       </header>
 
@@ -90,6 +92,11 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
             ) : p.demo.kind === "detections" ? (
               <div>
                 <DetectionsDemo />
+              </div>
+            ) : p.demo.kind === "video" && VIDEOS[p.slug] ? (
+              <div className="space-y-6">
+                <VideoDemo video={VIDEOS[p.slug]} />
+                {FLOWS[p.slug] && <FlowDemo flow={FLOWS[p.slug]} />}
               </div>
             ) : p.demo.kind === "flow" && FLOWS[p.slug] ? (
               <div>
